@@ -1,0 +1,13 @@
+server:
+  port: 2000
+
+spring:
+  application:
+    name: api-gate-way
+  cloud:
+    gateway:
+      routes:
+        - id: test-httpbin-route
+          uri: https://httpbin.org
+          predicates:
+            - Path=/get/**
